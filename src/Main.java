@@ -21,6 +21,7 @@ public class Main {
 
 
         while (true) {
+            System.out.println("=== Menu Principal ===");
             // Menu principal
             System.out.println("=== Menu Principal ===");
             System.out.println("1. Gestion des Employés");
