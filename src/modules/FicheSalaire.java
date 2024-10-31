@@ -88,4 +88,18 @@ public class FicheSalaire {
     public void setFor_employee(Employee for_employee) {
         this.for_employee = for_employee;
     }
+
+    @Override
+    public String toString() {
+        return "FicheSalaire{" +
+                "numFiche=" + numFiche +
+                ", dateFiche=" + dateFiche +
+                ", nbHeures=" + nbHeures +
+                ", tauxHeure=" + tauxHeure +
+                ", montantBrut=" + montantBrut +
+                ", taxes=" + taxes +
+                ", montantNet=" + montantNet +
+                ", for_employee=" + for_employee +
+                '}';
+    }
 }

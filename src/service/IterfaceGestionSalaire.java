@@ -12,9 +12,7 @@ public interface IterfaceGestionSalaire {
     double calculerSalaireNet(double salaireBrut, double taxes);
 
 
-    void afficherFicheSalaire(FicheSalaire ficheSalaire);
 
-
-
+    void afficherFicheSalaire();
 
 }

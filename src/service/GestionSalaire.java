@@ -32,15 +32,9 @@ public class GestionSalaire implements IterfaceGestionSalaire {
     }
 
     @Override
-    public void afficherFicheSalaire(FicheSalaire ficheSalaire) {
-        System.out.println("Fiche de salaire : ");
-        System.out.println("Numéro Fiche : " + ficheSalaire.getNumFiche());
-        System.out.println("Date Fiche : " + ficheSalaire.getDateFiche());
-        System.out.println("Nombre d'heures : " + ficheSalaire.getNbHeures());
-        System.out.println("Taux horaire : " + ficheSalaire.getTauxHeure());
-        System.out.println("Montant Brut : " + ficheSalaire.getMontantBrut());
-        System.out.println("Taxes : " + ficheSalaire.getTaxes());
-        System.out.println("Montant Net : " + ficheSalaire.getMontantNet());
-        System.out.println("Employé : " + ficheSalaire.getFor_employee().getNom());
+    public void afficherFicheSalaire() {
+        System.out.println("Liste des salaires :");
+        salaireList.display();
+
     }
 }
