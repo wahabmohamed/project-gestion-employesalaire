@@ -1,14 +1,23 @@
 package src;
 
 import src.composantEmployees.IHMEmployes;
+import src.composantEmployees.IHMEmplotees_v2;
+
 import src.composantSalaires.IHMSalaire;
+import src.composantSalaires.IHMSalaire_v2;
+
+
 
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        IHMEmployes ihmEmployes = new IHMEmployes();
-        IHMSalaire ihmSalaire = new IHMSalaire();
+//        IHMEmployes ihmEmployes = new IHMEmployes();
+        IHMEmplotees_v2 ihmEmployes_v2=new IHMEmplotees_v2();
+
+//        IHMSalaire ihmSalaire = new IHMSalaire();
+        IHMSalaire_v2 ihmSalaireV2=new IHMSalaire_v2();
+
         Scanner scanner = new Scanner(System.in);
 
         while (true) {
@@ -22,10 +31,10 @@ public class Main {
 
             switch (choix) {
                 case 1:
-                    ihmEmployes.menu();
+                    ihmEmployes_v2.menu();
                     break;
                 case 2:
-                    ihmSalaire.menu();
+                    ihmSalaireV2.menu();
                     break;
                 case 3:
                     System.out.println("Merci d'avoir utilisé le programme. Au revoir !");

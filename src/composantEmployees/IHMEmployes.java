@@ -4,15 +4,19 @@ import src.database.EmployesList;
 import src.modules.Employee;
 import src.service.GestionEmployee;
 
+
+
 import java.util.Scanner;
 
 public class IHMEmployes {
     private final GestionEmployee gestionEmployee;
+
     private final Scanner scanner;
 
     public IHMEmployes() {
         this.scanner = new Scanner(System.in);
         this.gestionEmployee = new GestionEmployee(new EmployesList());
+
     }
 
     public void menu() {

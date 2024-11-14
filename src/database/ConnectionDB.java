@@ -1,6 +1,6 @@
 package src.database;
 
-public class JDBC {
+public class ConnectionDB {
 
     public class DatabaseConfig {
         public static final String URL = "jdbc:mysql://localhost:3306/yourDatabaseName";

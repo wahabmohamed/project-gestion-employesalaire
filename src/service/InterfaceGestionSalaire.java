@@ -3,7 +3,7 @@ package src.service;
 import src.modules.FicheSalaire;
 
 
-public interface IterfaceGestionSalaire {
+public interface InterfaceGestionSalaire {
 
 
     boolean ajouterSalaire(FicheSalaire fs);

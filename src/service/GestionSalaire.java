@@ -4,7 +4,7 @@ package src.service;
 import src.database.SalaireList;
 import src.modules.FicheSalaire;
 
-public class GestionSalaire implements IterfaceGestionSalaire {
+public class GestionSalaire implements InterfaceGestionSalaire {
     private SalaireList salaireList;
 
     public GestionSalaire() {
