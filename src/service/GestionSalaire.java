@@ -1,26 +1,29 @@
 package src.service;
 
 
+import src.database.ConnectionDB;
 import src.database.SalaireList;
 import src.modules.FicheSalaire;
 
 public class GestionSalaire implements InterfaceGestionSalaire {
-    private SalaireList salaireList;
+
+//    private SalaireList salaireList;
+    private ConnectionDB connectionDB;
 
     public GestionSalaire() {
-        salaireList=new SalaireList();
+        this.connectionDB = new ConnectionDB();
     }
 
     @Override
     public boolean ajouterSalaire(FicheSalaire fs) {
-        salaireList.add(fs);
+        connectionDB.add_salaire(fs);
         System.out.println("Fiche de salaire ajoutée : " + fs);
         return true;
     }
     @Override
     public double calculerSalaireBrut() {
         double salaireBrutTotal = 0;
-        for (FicheSalaire fiche : salaireList.getSalaireList()) {
+        for (FicheSalaire fiche : connectionDB.getAllSalaire()) {
             salaireBrutTotal += fiche.getNbHeures() * fiche.getTauxHeure();
         }
         return salaireBrutTotal;
@@ -34,7 +37,7 @@ public class GestionSalaire implements InterfaceGestionSalaire {
     @Override
     public void afficherFicheSalaire() {
         System.out.println("Liste des salaires :");
-        salaireList.display();
+        connectionDB.display_salaire();
 
     }
 }

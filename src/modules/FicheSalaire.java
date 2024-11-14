@@ -11,10 +11,10 @@ public class FicheSalaire {
     private  double taxes;
     private  double montantNet;
 
-    private  Employee for_employee;
+    private int for_employee;
 
 
-    public FicheSalaire(int numFiche, Date dateFiche, int nbHeures, double tauxHeure, double montantBrut, double taxes, double montantNet, Employee for_employee) {
+    public FicheSalaire(int numFiche, Date dateFiche, int nbHeures, double tauxHeure, double montantBrut, double taxes, double montantNet, int for_employee) {
         this.numFiche = numFiche;
         this.dateFiche = dateFiche;
         this.nbHeures = nbHeures;
@@ -81,11 +81,13 @@ public class FicheSalaire {
         this.montantNet = montantNet;
     }
 
-    public Employee getFor_employee() {
+
+
+    public int getFor_employee() {
         return for_employee;
     }
 
-    public void setFor_employee(Employee for_employee) {
+    public void setFor_employee(int for_employee) {
         this.for_employee = for_employee;
     }
 

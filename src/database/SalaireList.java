@@ -19,9 +19,9 @@ public class SalaireList {
         List<Employee> employeList = employesList.getEmployeList();
 
 
-        salaireList.add(new FicheSalaire(1001, new Date(), 160, 20.0, 3200.0, 400.0, 2800.0, employeList.get(0))); // John Doe
-        salaireList.add(new FicheSalaire(1002, new Date(), 170, 22.5, 3825.0, 450.0, 3375.0, employeList.get(1))); // Jane Smith
-        salaireList.add(new FicheSalaire(1003, new Date(), 150, 18.0, 2700.0, 300.0, 2400.0, employeList.get(2))); // Mike Brown
+        salaireList.add(new FicheSalaire(1001, new Date(), 160, 20.0, 3200.0, 400.0, 2800.0,101 )); // John Doe
+        salaireList.add(new FicheSalaire(1002, new Date(), 170, 22.5, 3825.0, 450.0, 3375.0, 102)); // Jane Smith
+        salaireList.add(new FicheSalaire(1003, new Date(), 150, 18.0, 2700.0, 300.0, 2400.0, 103)); // Mike Brown
     }
 
     // Méthode pour ajouter une nouvelle FicheSalaire

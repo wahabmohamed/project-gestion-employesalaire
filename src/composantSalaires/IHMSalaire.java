@@ -68,9 +68,14 @@ public class IHMSalaire {
 
         double montantNet = montantBrut - taxes;
 
+        System.out.print("Donner le matricule de l'employé pour cette fiche de salaire : ");
+        int for_employee = scanner.nextInt();
+
+
+
         // Assuming a placeholder employee for testing purposes
-        Employee employe = new Employee(101, "Doe", "John", "123 Elm St");
-        FicheSalaire ficheSalaire = new FicheSalaire(numFiche, new Date(), nbHeures, tauxHoraire, montantBrut, taxes, montantNet, employe);
+
+        FicheSalaire ficheSalaire = new FicheSalaire(numFiche, new Date(), nbHeures, tauxHoraire, montantBrut, taxes, montantNet, for_employee);
         gestionSalaire.ajouterSalaire(ficheSalaire);
         System.out.println("Fiche de salaire ajoutée avec succès.");
     }

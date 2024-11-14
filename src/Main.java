@@ -5,13 +5,16 @@ import src.composantEmployees.IHMEmplotees_v2;
 
 import src.composantSalaires.IHMSalaire;
 import src.composantSalaires.IHMSalaire_v2;
-
+import src.database.ConnectionDB;
 
 
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
+
+
+
 //        IHMEmployes ihmEmployes = new IHMEmployes();
         IHMEmplotees_v2 ihmEmployes_v2=new IHMEmplotees_v2();
 

@@ -1,8 +1,7 @@
 package src.composantSalaires;
 
 
-import src.database.EmployesList;
-import src.database.SalaireList;
+
 import src.modules.Employee;
 import src.modules.FicheSalaire;
 import src.service.GestionSalaire;
@@ -75,9 +74,10 @@ public class IHMSalaire_v2 {
 
         double montantNet = montantBrut - taxes;
 
-        // Assuming a placeholder employee for testing purposes
-        Employee employe = new Employee(101, "Doe", "John", "123 Elm St");
-        FicheSalaire ficheSalaire = new FicheSalaire(numFiche, new Date(), nbHeures, tauxHoraire, montantBrut, taxes, montantNet, employe);
+        System.out.print("Donner le matricule de l'employé pour cette fiche de salaire : ");
+        int for_employee = scanner.nextInt();
+
+        FicheSalaire ficheSalaire = new FicheSalaire(numFiche, new Date(), nbHeures, tauxHoraire, montantBrut, taxes, montantNet, for_employee);
         gestionSalaireInterface.ajouterSalaire(ficheSalaire);
         System.out.println("Fiche de salaire ajoutée avec succès.");
     }

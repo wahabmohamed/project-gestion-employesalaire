@@ -15,7 +15,7 @@ public class IHMEmployes {
 
     public IHMEmployes() {
         this.scanner = new Scanner(System.in);
-        this.gestionEmployee = new GestionEmployee(new EmployesList());
+        this.gestionEmployee = new GestionEmployee();
 
     }
 

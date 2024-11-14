@@ -1,38 +1,40 @@
 package src.service;
 
+import src.database.ConnectionDB;
 import src.modules.Employee;
-import src.database.EmployesList;
+
 
 
 public class GestionEmployee implements InterfaceGestionEmployee {
-    private EmployesList employeList;
+//      private EmployesList employeList;
+    private ConnectionDB connectionDB;
 
-    public GestionEmployee(EmployesList employeList) {
-        this.employeList = employeList;
+    public GestionEmployee() {
+        this.connectionDB = new ConnectionDB();
     }
     @Override
     public boolean ajouterEmploye(Employee employe) {
-            employeList.add(employe);
+        boolean success = connectionDB.add(employe);
+        if (success) {
             System.out.println("Employé ajouté : " + employe);
-            return true;
-
+        }
+        return success;
     }
 
     @Override
     public boolean supprimerEmploye(int id) {
-        boolean isRemoved = employeList.remove(id);
+        boolean isRemoved = connectionDB.remove(id);
         if (isRemoved) {
             System.out.println("Employé avec ID " + id + " supprimé.");
-            return true;
         } else {
             System.out.println("Employé avec ID " + id + " non trouvé.");
-            return false;
         }
+        return isRemoved;
     }
 
     @Override
     public boolean chercherEmployee(int id) {
-        for (Employee employe : employeList.getEmployeList()) {
+        for (Employee employe : connectionDB.getAllEmploye()) {
             if (employe.getMatrucule() == id) {
                 System.out.println("Employé trouvé : " + employe);
                 return true;
@@ -44,7 +46,7 @@ public class GestionEmployee implements InterfaceGestionEmployee {
 
     @Override
     public boolean chercherEmployee(String nom) {
-        for (Employee employe : employeList.getEmployeList()) {
+        for (Employee employe : connectionDB.getAllEmploye()) {
             if (employe.getNom().equalsIgnoreCase(nom)) {
                 System.out.println("Employé trouvé : " + employe);
                 return true;
@@ -56,7 +58,7 @@ public class GestionEmployee implements InterfaceGestionEmployee {
 
     @Override
     public boolean modifierEmployee(Employee newEmployeData, int id) {
-        for (Employee employe : employeList.getEmployeList()) {
+        for (Employee employe : connectionDB.getAllEmploye()) {
             if (employe.getMatrucule() == id) {
                 employe.setNom(newEmployeData.getNom());
                 employe.setPrenom(newEmployeData.getPrenom());
@@ -72,7 +74,7 @@ public class GestionEmployee implements InterfaceGestionEmployee {
     @Override
     public void afficherEmployes() {
         System.out.println("Liste des employés :");
-        employeList.display();
+        connectionDB.display();
     }
 
 }

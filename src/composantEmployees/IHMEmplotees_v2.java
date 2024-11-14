@@ -13,7 +13,7 @@ public class IHMEmplotees_v2 {
 
     public IHMEmplotees_v2() {
         this.scanner = new Scanner(System.in);
-        this.gestionEmployeeInterface = new GestionEmployee(new EmployesList());
+        this.gestionEmployeeInterface = new GestionEmployee();
     }
 
     public void menu() {
