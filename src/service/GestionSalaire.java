@@ -5,6 +5,8 @@ import src.database.ConnectionDB;
 import src.database.SalaireList;
 import src.modules.FicheSalaire;
 
+import java.sql.SQLException;
+
 public class GestionSalaire implements InterfaceGestionSalaire {
 
 //    private SalaireList salaireList;
@@ -14,12 +16,20 @@ public class GestionSalaire implements InterfaceGestionSalaire {
         this.connectionDB = new ConnectionDB();
     }
 
+
     @Override
     public boolean ajouterSalaire(FicheSalaire fs) {
-        connectionDB.add_salaire(fs);
-        System.out.println("Fiche de salaire ajoutée : " + fs);
-        return true;
+        try {
+            connectionDB.add_salaire(fs);  // Appelle la méthode qui lance l'exception
+            System.out.println("Fiche de salaire ajoutée : " + fs);
+            return true;
+        } catch (SQLException e) {
+            // Gère l'exception si un problème se produit lors de l'ajout du salaire
+            System.err.println("Erreur lors de l'ajout de la fiche salaire : " + e.getMessage());
+            return false;
+        }
     }
+
     @Override
     public double calculerSalaireBrut() {
         double salaireBrutTotal = 0;
@@ -39,5 +49,9 @@ public class GestionSalaire implements InterfaceGestionSalaire {
         System.out.println("Liste des salaires :");
         connectionDB.display_salaire();
 
+    }
+    @Override
+    public java.util.List<FicheSalaire> getAllFichesSalaire() {
+        return connectionDB.getAllSalaire();
     }
 }

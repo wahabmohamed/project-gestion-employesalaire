@@ -15,4 +15,6 @@ public interface InterfaceGestionSalaire {
 
     void afficherFicheSalaire();
 
+    java.util.List<FicheSalaire> getAllFichesSalaire();
+
 }

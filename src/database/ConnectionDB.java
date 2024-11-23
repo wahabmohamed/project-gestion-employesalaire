@@ -93,7 +93,7 @@ public class ConnectionDB {
     }
 
     // Method to add a new Fiche Salaire
-    public boolean add_salaire(FicheSalaire ficheSalaire) {
+    public boolean add_salaire(FicheSalaire ficheSalaire) throws SQLException {
         String query = "INSERT INTO salaire (numFiche, dateFiche, nbHeures, tauxHeure, montantBrut, taxes, montantNet, for_employee) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
         try (PreparedStatement stmt = myCnx.prepareStatement(query)) {
             stmt.setInt(1, ficheSalaire.getNumFiche());
@@ -104,13 +104,20 @@ public class ConnectionDB {
             stmt.setDouble(6, ficheSalaire.getTaxes());
             stmt.setDouble(7, ficheSalaire.getMontantNet());
             stmt.setInt(8, ficheSalaire.getFor_employee());
-            stmt.executeUpdate();
+
+            // Si l'insertion échoue, la SQLException sera levée ici
+            int rowsAffected = stmt.executeUpdate();
+
+            if (rowsAffected == 0) {
+                throw new SQLException("Échec de l'ajout de la fiche de salaire.");
+            }
             return true;
         } catch (SQLException e) {
             System.err.println("Error adding fiche salaire: " + e.getMessage());
-            return false;
+            throw e;  // Relance l'exception pour que l'appelant puisse la gérer
         }
     }
+
 
     // Method to retrieve all Fiche Salaire records
     public List<FicheSalaire> getAllSalaire() {

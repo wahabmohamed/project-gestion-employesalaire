@@ -28,5 +28,7 @@
         <jarDirectory url="file://$MODULE_DIR$/../mysql-connector-j-9.1.0" recursive="false" />
       </library>
     </orderEntry>
+    <orderEntry type="library" name="mysql-connector-j-9.1" level="project" />
+    <orderEntry type="library" name="lib" level="project" />
   </component>
 </module>

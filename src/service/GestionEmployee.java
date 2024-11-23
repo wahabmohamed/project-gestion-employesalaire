@@ -3,6 +3,8 @@ package src.service;
 import src.database.ConnectionDB;
 import src.modules.Employee;
 
+import java.util.ArrayList;
+import java.util.List;
 
 
 public class GestionEmployee implements InterfaceGestionEmployee {
@@ -56,19 +58,17 @@ public class GestionEmployee implements InterfaceGestionEmployee {
         return false;
     }
 
+
     @Override
     public boolean modifierEmployee(Employee newEmployeData, int id) {
-        for (Employee employe : connectionDB.getAllEmploye()) {
-            if (employe.getMatrucule() == id) {
-                employe.setNom(newEmployeData.getNom());
-                employe.setPrenom(newEmployeData.getPrenom());
-                employe.setAddresse(newEmployeData.getAddresse());
-                System.out.println("Employé avec ID " + id + " modifié.");
-                return true;
-            }
+        // Mise à jour directement via ConnectionDB
+        boolean success = connectionDB.updateEmployee(newEmployeData, id);
+        if (success) {
+            System.out.println("Employé avec ID " + id + " modifié dans la base de données.");
+        } else {
+            System.out.println("Échec de la modification pour l'ID " + id + ".");
         }
-        System.out.println("Employé avec ID " + id + " non trouvé pour modification.");
-        return false;
+        return success;
     }
 
     @Override
@@ -76,5 +76,59 @@ public class GestionEmployee implements InterfaceGestionEmployee {
         System.out.println("Liste des employés :");
         connectionDB.display();
     }
+
+    @Override
+    public String getEmployesAsString() {
+        List<Employee> employees = connectionDB.getAllEmploye();
+        StringBuilder sb = new StringBuilder();
+
+        if (((List<?>) employees).isEmpty()) {
+            return "Aucun employé trouvé.";
+        }
+
+        sb.append("Liste des employés :\n");
+        for (Employee emp : employees) {
+            sb.append(String.format("Matricule: %d, Nom: %s, Prénom: %s, Adresse: %s\n",
+                    emp.getMatrucule(), emp.getNom(), emp.getPrenom(), emp.getAddresse()));
+        }
+
+        return sb.toString();
+    }
+    @Override
+    public Employee chercherEmployeeById(int id) {
+        for (Employee employe : connectionDB.getAllEmploye()) {
+            if (employe.getMatrucule() == id) {
+                System.out.println("Employé trouvé : " + employe);
+                return employe;
+            }
+        }
+        System.out.println("Aucun employé avec l'ID " + id + " trouvé.");
+        return null;
+    }
+
+    @Override
+    public List<Employee> chercherEmployeesByNom(String nomChercher) {
+        List<Employee> employesTrouves = new ArrayList<>();
+
+        for (Employee employe : connectionDB.getAllEmploye()) {
+            if (employe.getNom().equalsIgnoreCase(nomChercher)) {
+                employesTrouves.add(employe);
+            }
+        }
+
+        if (employesTrouves.isEmpty()) {
+            System.out.println("Aucun employé trouvé avec le nom " + nomChercher + ".");
+        } else {
+            System.out.println(employesTrouves.size() + " employé(s) trouvé(s) avec le nom " + nomChercher + ".");
+        }
+
+        return employesTrouves;
+    }
+
+    @Override
+    public List<Employee> getAllEmployees() {
+        return connectionDB.getAllEmploye();
+    }
+
 
 }
